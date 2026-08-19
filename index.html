@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFD Processor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>BFD Processor</h1>
+      <p class="subtitle">העלאת קובץ Fam DataExport — סינון BFD, הסרת עמודות והוספת הערות</p>
+    </header>
+
+    <main class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="העלאת קובץ">
+        <div class="dropzone-icon">📄</div>
+        <p class="dropzone-title">גרור קובץ Excel או CSV לכאן</p>
+        <p class="dropzone-hint">או לחץ לבחירת קובץ (.xlsx, .xls, .csv)</p>
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+      </div>
+
+      <div id="fileInfo" class="file-info hidden">
+        <span id="fileName"></span>
+        <button id="clearBtn" type="button" class="btn-text">הסר</button>
+      </div>
+
+      <div id="preview" class="preview hidden">
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">שורות מקור</span>
+            <span id="statSource" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">שורות BFD</span>
+            <span id="statBfd" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">עמודות בפלט</span>
+            <span id="statCols" class="stat-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="processBtn" type="button" class="btn-primary" disabled>
+        עבד וייצא קובץ
+      </button>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="footer">
+      <p>שם הקובץ המיוצא: <code id="exportName">BFD DD-MM-YY.xlsx</code> (תאריך אתמול)</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
