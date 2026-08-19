@@ -155,9 +155,44 @@ function processData(rows, headerRowIndex) {
   };
 }
 
+const THIN_BORDER = {
+  top: { style: "thin", color: { rgb: "000000" } },
+  bottom: { style: "thin", color: { rgb: "000000" } },
+  left: { style: "thin", color: { rgb: "000000" } },
+  right: { style: "thin", color: { rgb: "000000" } },
+};
+
+const HEADER_CELL_STYLE = {
+  font: { bold: true },
+  fill: { fgColor: { rgb: "FFFF00" }, patternType: "solid" },
+  border: THIN_BORDER,
+};
+
+const DATA_CELL_STYLE = {
+  border: THIN_BORDER,
+};
+
+function applySheetStyles(sheet) {
+  const range = XLSX.utils.decode_range(sheet["!ref"]);
+
+  for (let row = range.s.r; row <= range.e.r; row++) {
+    for (let col = range.s.c; col <= range.e.c; col++) {
+      const address = XLSX.utils.encode_cell({ r: row, c: col });
+
+      if (!sheet[address]) {
+        sheet[address] = { t: "s", v: "" };
+      }
+
+      sheet[address].s = row === range.s.r ? HEADER_CELL_STYLE : DATA_CELL_STYLE;
+    }
+  }
+}
+
 function objectsToSheet(headers, rows) {
   const aoa = [headers, ...rows.map((row) => headers.map((header) => row[header] ?? ""))];
-  return XLSX.utils.aoa_to_sheet(aoa);
+  const sheet = XLSX.utils.aoa_to_sheet(aoa);
+  applySheetStyles(sheet);
+  return sheet;
 }
 
 function readFile(file) {
